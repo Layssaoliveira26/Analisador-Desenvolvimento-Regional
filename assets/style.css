@@ -1,0 +1,80 @@
+body {
+    font-family: Arial, sans-serif;
+    padding: 16px;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.container h1 {
+    margin-bottom: 4px;
+}
+
+.container p {
+    color: #444;
+    margin-top: 0;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 12px 0 16px;
+}
+
+#filtro-termo {
+    margin-top: 5px;
+    border: 2px solid #d8d6d6;
+    border-radius: 4px;
+    height: 30px;
+    padding-left: 35px;
+}
+
+#search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+#teste {
+    position: relative;
+    width: 95%;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.charts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.card {
+    background: #f7f7f7;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.card-label {
+    color: #666;
+    font-size: 13px;
+}
+
+.card-value {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.card-text {
+    font-size: 16px;
+}
