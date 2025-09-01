@@ -210,24 +210,24 @@ def create_app(df: pd.DataFrame) -> Dash:
 
 
 # ===================== Execução ===================== #
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--file", type=str, help="Caminho para a planilha ODS")
-    args = parser.parse_args()
+# Remove a função main() completamente e use isto:
 
-    path = Path(args.file) if args.file else Path(__file__).resolve().parent / "Planilha de Organização da Pesquisa BPI - Bolsa FUNCAP.ods"
-    if not path.exists():
-        raise FileNotFoundError(f"Arquivo não encontrado: {path}")
+# Caminho fixo para o arquivo
+path = Path(__file__).resolve().parent / "Planilha de Organização da Pesquisa BPI - Bolsa FUNCAP.ods"
 
+if not path.exists():
+    # Em vez de erro, cria um DataFrame vazio para teste
+    print(f"AVISO: Arquivo não encontrado: {path}")
+    df = pd.DataFrame(columns=["Nome", "Setor", "Cidade", "Porte"])
+else:
     df = read_first_business_sheet(path)
-    app = create_app(df)
-    return app
 
+# Cria o app diretamente
+app = create_app(df)
 
-# Cria a instância global (Render/Heroku vão usar isso)
-app = main()
-server = app.server
+# ESSENCIAL: application deve ser o servidor Flask
+application = app.server
 
-# Só roda com python app.py (localmente)
-if __name__ == "__main__":
-    app.run_server(host="0.0.0.0", port=8050, debug=True)
+# Remove completamente o if __name__ para deploy
+# if __name__ == "__main__":
+#     app.run_server(host="0.0.0.0", port=8050, debug=True)
