@@ -1,4 +1,7 @@
-dash==2.17.1
-pandas>=2.0.0
-plotly>=5.22.0
-odfpy>=1.4.1
+dash
+pandas
+numpy
+plotly
+odfpy
+gunicorn
+
